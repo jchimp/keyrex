@@ -1,0 +1,1700 @@
+{
+ "passwords": {
+  "": null,
+  "a": {
+   "entropy": 4.70044,
+   "raw_entropy": 4.70044,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 1
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ],
+    [
+     "warn",
+     "All lowercase — no case variation to search"
+    ]
+   ]
+  },
+  "aa": {
+   "entropy": 4.70044,
+   "raw_entropy": 9.400879,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 2
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ],
+    [
+     "bad",
+     "Every character is the same"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ],
+    [
+     "warn",
+     "All lowercase — no case variation to search"
+    ]
+   ]
+  },
+  " ": {
+   "entropy": 0.0,
+   "raw_entropy": 0.0,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": true,
+    "extended": false,
+    "pool": 1,
+    "length": 1
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ]
+   ]
+  },
+  "\t": {
+   "entropy": 4.70044,
+   "raw_entropy": 4.70044,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 1
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ]
+   ]
+  },
+  "é": {
+   "entropy": 6.0,
+   "raw_entropy": 6.0,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": true,
+    "pool": 64,
+    "length": 1
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ]
+   ]
+  },
+  "Ab1!": {
+   "entropy": 26.218355,
+   "raw_entropy": 26.218355,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": true,
+    "digit": true,
+    "symbol": true,
+    "space": false,
+    "extended": false,
+    "pool": 94,
+    "length": 4
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "5 days",
+     2
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "1 hr",
+     1
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ]
+   ]
+  },
+  "12345678": {
+   "entropy": 12.643856,
+   "raw_entropy": 26.575425,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": "123456",
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 10,
+    "length": 8
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "32 sec",
+     1
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "bad",
+     "Digits only — falls instantly"
+    ],
+    [
+     "bad",
+     "Contains \"123456\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ],
+    [
+     "warn",
+     "Contains a run of sequential characters (abc, 123…)"
+    ]
+   ]
+  },
+  "password123": {
+   "entropy": 21.509775,
+   "raw_entropy": 56.869175,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": "password",
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 36,
+    "length": 11
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "4 hr",
+     1
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "2 min",
+     1
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "bad",
+     "Contains \"password\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ],
+    [
+     "warn",
+     "Contains a run of sequential characters (abc, 123…)"
+    ]
+   ]
+  },
+  "PASSWORD123": {
+   "entropy": 21.509775,
+   "raw_entropy": 56.869175,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": "password",
+   "composition": {
+    "lower": false,
+    "upper": true,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 36,
+    "length": 11
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "4 hr",
+     1
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "2 min",
+     1
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "bad",
+     "Contains \"password\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ],
+    [
+     "warn",
+     "Contains a run of sequential characters (abc, 123…)"
+    ]
+   ]
+  },
+  "passw0rd": {
+   "entropy": 6.0,
+   "raw_entropy": 41.3594,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": "passw0rd",
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 36,
+    "length": 8
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "bad",
+     "Contains \"passw0rd\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ]
+   ]
+  },
+  "aaaaaaaaaa": {
+   "entropy": 4.70044,
+   "raw_entropy": 47.004397,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 10
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "bad",
+     "Every character is the same"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ],
+    [
+     "warn",
+     "All lowercase — no case variation to search"
+    ],
+    [
+     "info",
+     "This is a palindrome"
+    ],
+    [
+     "warn",
+     "Low variety — 1 unique character across 10"
+    ]
+   ]
+  },
+  "abcabcabc": {
+   "entropy": 25.608958,
+   "raw_entropy": 42.303957,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 9
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "3 days",
+     2
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "43 min",
+     1
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ],
+    [
+     "warn",
+     "All lowercase — no case variation to search"
+    ],
+    [
+     "warn",
+     "Contains a run of sequential characters (abc, 123…)"
+    ],
+    [
+     "warn",
+     "Low variety — 3 unique characters across 9"
+    ]
+   ]
+  },
+  "racecar": {
+   "entropy": 27.867858,
+   "raw_entropy": 32.903078,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 7
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "14 days",
+     2
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "3 hr",
+     1
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ],
+    [
+     "warn",
+     "All lowercase — no case variation to search"
+    ],
+    [
+     "info",
+     "This is a palindrome"
+    ]
+   ]
+  },
+  "Racecar": {
+   "entropy": 37.563,
+   "raw_entropy": 39.903078,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": true,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 52,
+    "length": 7
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "32 years",
+     3
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "4 months",
+     2
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "2 min",
+     1
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ]
+   ]
+  },
+  "hunter2": {
+   "entropy": 36.189475,
+   "raw_entropy": 36.189475,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 36,
+    "length": 7
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "12 years",
+     3
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "2 month",
+     2
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "39 sec",
+     1
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ]
+   ]
+  },
+  "correct horse battery staple": {
+   "entropy": 127.870008,
+   "raw_entropy": 133.13685,
+   "strength": [
+    "Very strong",
+    "good"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": true,
+    "extended": false,
+    "pool": 27,
+    "length": 28
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "4926903139.6 trillion years",
+     5
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "4926903.1 trillion years",
+     5
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "4926.9 trillion years",
+     5
+    ]
+   ],
+   "warnings": []
+  },
+  "Xk9#mQ2$vL7&pR4!": {
+   "entropy": 104.873422,
+   "raw_entropy": 104.873422,
+   "strength": [
+    "Strong",
+    "good"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": true,
+    "digit": true,
+    "symbol": true,
+    "space": false,
+    "extended": false,
+    "pool": 94,
+    "length": 16
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "5887239378.7 trillion years",
+     5
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "58872393.8 trillion years",
+     5
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "588.7 trillion years",
+     5
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "588.7 billion years",
+     5
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "588.7 million years",
+     4
+    ]
+   ],
+   "warnings": []
+  },
+  "ALLUPPERCASE": {
+   "entropy": 56.405277,
+   "raw_entropy": 56.405277,
+   "strength": [
+    "Fair",
+    "mid"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": false,
+    "upper": true,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 12
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "15.1 million years",
+     4
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "151.2K years",
+     4
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "1.5 year",
+     3
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "13 hr",
+     1
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "48 sec",
+     1
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ]
+   ]
+  },
+  "qwertyuiop": {
+   "entropy": 24.801759,
+   "raw_entropy": 47.004397,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": "qwerty",
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 26,
+    "length": 10
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "2 day",
+     2
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "24 min",
+     1
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Moderate length — 16+ for anything that matters"
+    ],
+    [
+     "warn",
+     "Letters only — add digits or symbols"
+    ],
+    [
+     "warn",
+     "All lowercase — no case variation to search"
+    ],
+    [
+     "bad",
+     "Contains \"qwerty\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ]
+   ]
+  },
+  "11111111111111111111": {
+   "entropy": 3.321928,
+   "raw_entropy": 66.438562,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": "11111",
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 10,
+    "length": 20
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Instant",
+     0
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Instant",
+     0
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Instant",
+     0
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Every character is the same"
+    ],
+    [
+     "bad",
+     "Digits only — falls instantly"
+    ],
+    [
+     "bad",
+     "Contains \"11111\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ],
+    [
+     "info",
+     "This is a palindrome"
+    ],
+    [
+     "warn",
+     "Low variety — 1 unique character across 20"
+    ]
+   ]
+  },
+  "日本語テスト": {
+   "entropy": 36.0,
+   "raw_entropy": 36.0,
+   "strength": [
+    "Weak",
+    "bad"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": true,
+    "pool": 64,
+    "length": 6
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "11 years",
+     3
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "1 month",
+     2
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "34 sec",
+     1
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Instant",
+     0
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Too short — 12 characters is the practical floor"
+    ]
+   ]
+  },
+  "monkeydragon12": {
+   "entropy": 47.3594,
+   "raw_entropy": 72.37895,
+   "strength": [
+    "Fair",
+    "mid"
+   ],
+   "dictionary_hit": "monkey",
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 36,
+    "length": 14
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "28.6K years",
+     4
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "286 years",
+     3
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "1 day",
+     2
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "2 min",
+     1
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Instant",
+     0
+    ]
+   ],
+   "warnings": [
+    [
+     "bad",
+     "Contains \"monkey\", which sits in every cracking wordlist — a dictionary attack finds this immediately, whatever the times above say"
+    ]
+   ]
+  },
+  "x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3x1y2z3": {
+   "entropy": 951.479908,
+   "raw_entropy": 1861.173001,
+   "strength": [
+    "Very strong",
+    "good"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": true,
+    "upper": false,
+    "digit": true,
+    "symbol": false,
+    "space": false,
+    "extended": false,
+    "pool": 36,
+    "length": 360
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Heat death of the universe",
+     5
+    ]
+   ],
+   "warnings": [
+    [
+     "warn",
+     "Low variety — 6 unique characters across 360"
+    ]
+   ]
+  },
+  "一丁丂七丄丅丆万丈三上下丌不与丏丐丑丒专且丕世丗丘丙业丛东丝丞丟丠両丢丣两严並丧丨丩个丫丬中丮丯丰丱串丳临丵丶丷丸丹为主丼丽举丿乀乁乂乃乄久一": {
+   "entropy": 426.0,
+   "raw_entropy": 426.0,
+   "strength": [
+    "Very strong",
+    "good"
+   ],
+   "dictionary_hit": null,
+   "composition": {
+    "lower": false,
+    "upper": false,
+    "digit": false,
+    "symbol": false,
+    "space": false,
+    "extended": true,
+    "pool": 64,
+    "length": 71
+   },
+   "crack_times": [
+    [
+     "Online attack",
+     "Web login with rate limiting",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Leaked hash (bcrypt)",
+     "Properly hashed database breach",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Fast offline (MD5)",
+     "Stolen hash, consumer GPU",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "GPU cluster",
+     "100-GPU dedicated cracking rig",
+     "Heat death of the universe",
+     5
+    ],
+    [
+     "Nation-state",
+     "Intelligence agency–level capability",
+     "Heat death of the universe",
+     5
+    ]
+   ],
+   "warnings": []
+  }
+ },
+ "codename_pools": {
+  "single": {
+   "size": 116,
+   "first": [
+    "nighthawk",
+    "granite",
+    "viper"
+   ],
+   "last": [
+    "whirlwind",
+    "wildfire",
+    "wolfsbane"
+   ],
+   "sha256": "42715ec66875b0099609a747a991640d1dc68c38f2ce08b2e82a504cbb68a81a"
+  },
+  "compound": {
+   "size": 1531,
+   "first": [
+    "storm hawk",
+    "storm wolf",
+    "storm fox"
+   ],
+   "last": [
+    "copper walker",
+    "copper wake",
+    "copper breaker"
+   ],
+   "sha256": "7fd608599f9abd2a3f5ae2e1e92b22046d73592d7d1d9edb2fa0fa20704ee67e"
+  },
+  "pair": {
+   "size": 27269,
+   "first": [
+    "wandering tiger",
+    "wandering wolf",
+    "wandering bear"
+   ],
+   "last": [
+    "summer prophet",
+    "summer jester",
+    "summer hermit"
+   ],
+   "sha256": "0fa15b8cdf8443211c86b527e8421e0b5e5690e1a2ca372f5871cbd41b8266b9"
+  },
+  "operation": {
+   "size": 27269,
+   "first": [
+    "operation wandering tiger",
+    "operation wandering wolf",
+    "operation wandering bear"
+   ],
+   "last": [
+    "operation summer prophet",
+    "operation summer jester",
+    "operation summer hermit"
+   ],
+   "sha256": "a2daa91e1ce8e4a4afef708850a04f95747413c0dc55cd1dbc3d0065a923a74b"
+  }
+ },
+ "word_lists": {
+  "adjectives": {
+   "size": 163,
+   "sha256": "0ec06dcea5709a15646efae1010a8a10bc488d5d9db072af84215d35c03ad38c"
+  },
+  "nouns": {
+   "size": 211,
+   "sha256": "0987d70f741c45376427da3281dc4715b6520912ff666b4db10ed76693df732c"
+  },
+  "verbs": {
+   "size": 134,
+   "sha256": "85796e179ee216a95f377f3b26f9ac9b7c26bafc34bbf8c0177237dc9469c99a"
+  },
+  "eff": {
+   "size": 7776,
+   "sha256": "c523ba7b5e0d3f77cc6cf0d83bed3f250143c0c90c255d6a646dd992f8453675"
+  }
+ },
+ "durations": {
+  "0.0": [
+   "Instant",
+   0
+  ],
+  "0.99": [
+   "Instant",
+   0
+  ],
+  "1": [
+   "1 sec",
+   0
+  ],
+  "9.4": [
+   "9 sec",
+   0
+  ],
+  "9.6": [
+   "10 sec",
+   0
+  ],
+  "10": [
+   "10 sec",
+   1
+  ],
+  "59.7": [
+   "60 sec",
+   1
+  ],
+  "60": [
+   "1 min",
+   1
+  ],
+  "3599": [
+   "60 min",
+   1
+  ],
+  "3600": [
+   "1 hr",
+   1
+  ],
+  "86399": [
+   "24 hr",
+   1
+  ],
+  "86400": [
+   "1 day",
+   2
+  ],
+  "138240": [
+   "2 day",
+   2
+  ],
+  "172800": [
+   "2 days",
+   2
+  ],
+  "2583360": [
+   "30 days",
+   2
+  ],
+  "2592000": [
+   "1 month",
+   2
+  ],
+  "4320000": [
+   "2 month",
+   2
+  ],
+  "5184000": [
+   "2 months",
+   2
+  ],
+  "31527360": [
+   "12 months",
+   2
+  ],
+  "31536000": [
+   "1.0 year",
+   3
+  ],
+  "60480000": [
+   "1.9 year",
+   3
+  ],
+  "63115200": [
+   "2.0 years",
+   3
+  ],
+  "314313696": [
+   "10.0 years",
+   3
+  ],
+  "315576000": [
+   "10 years",
+   3
+  ],
+  "31548132720": [
+   "1,000 years",
+   3
+  ],
+  "31557600000": [
+   "1.0K years",
+   4
+  ],
+  "78894000000000": [
+   "2.5 million years",
+   4
+  ],
+  "3.2e+16": [
+   "1.0 billion years",
+   5
+  ],
+  "3.2e+19": [
+   "1.0 trillion years",
+   5
+  ],
+  "3.2e+22": [
+   "1014.0 trillion years",
+   5
+  ],
+  "1e+30": [
+   "31688087814.0 trillion years",
+   5
+  ],
+  "1.1e+30": [
+   "Heat death of the universe",
+   5
+  ],
+  "inf": [
+   "Heat death of the universe",
+   5
+  ]
+ }
+}

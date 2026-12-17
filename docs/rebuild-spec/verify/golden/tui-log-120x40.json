@@ -1,0 +1,300 @@
+[
+ {
+  "step": "01-start",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 0
+ },
+ {
+  "step": "02-copy-before-generate",
+  "focus": "ContentTabs",
+  "toasts": [
+   [
+    "Nothing generated yet.",
+    "warning"
+   ]
+  ],
+  "clipboard": [],
+  "history_rows": 0
+ },
+ {
+  "step": "03-phrase",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 1
+ },
+ {
+  "step": "04-phrase-copied",
+  "focus": "ContentTabs",
+  "toasts": [
+   [
+    "Copied to clipboard.",
+    "information"
+   ]
+  ],
+  "clipboard": [
+   "FrostyNebula28"
+  ],
+  "history_rows": 1
+ },
+ {
+  "step": "05-random",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 2
+ },
+ {
+  "step": "06-random-bad-length",
+  "focus": "ContentTabs",
+  "toasts": [
+   [
+    "Length must be a whole number from 8 to 64.",
+    "error"
+   ]
+  ],
+  "clipboard": [],
+  "history_rows": 2
+ },
+ {
+  "step": "07-random-64-symbols",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 3
+ },
+ {
+  "step": "08-diceware",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 4
+ },
+ {
+  "step": "09-diceware-8-dots",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 5
+ },
+ {
+  "step": "10-combo-empty",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 5
+ },
+ {
+  "step": "11-combo-generate-empty",
+  "focus": "ContentTabs",
+  "toasts": [
+   [
+    "Add at least one part first.",
+    "warning"
+   ]
+  ],
+  "clipboard": [],
+  "history_rows": 5
+ },
+ {
+  "step": "12-combo-all-parts",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 6
+ },
+ {
+  "step": "13-combo-part-removed",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 7
+ },
+ {
+  "step": "14-combo-cleared",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 7
+ },
+ {
+  "step": "15-key-hex",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 8
+ },
+ {
+  "step": "16-key-512-base64",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 9
+ },
+ {
+  "step": "17-codename-empty",
+  "focus": "ContentTabs",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 9
+ },
+ {
+  "step": "18-codename-copy-empty",
+  "focus": "ContentTabs",
+  "toasts": [
+   [
+    "Nothing generated yet.",
+    "warning"
+   ]
+  ],
+  "clipboard": [],
+  "history_rows": 9
+ },
+ {
+  "step": "19-codename",
+  "focus": "codename-table",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 9
+ },
+ {
+  "step": "20-codename-copied",
+  "focus": "codename-table",
+  "toasts": [
+   [
+    "Copied to clipboard.",
+    "information"
+   ]
+  ],
+  "clipboard": [
+   "Iceclaw"
+  ],
+  "history_rows": 10
+ },
+ {
+  "step": "21-codename-kebab",
+  "focus": "codename-table",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "22-checker-empty",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "23-checker-weak",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "24-checker-mid",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "25-checker-strong",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "26-checker-shown",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "27-checker-g-and-c-do-nothing",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "28-checker-cleared",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "29-history-tall",
+  "focus": null,
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "30-history-full",
+  "focus": "history-table",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "31-history-copied",
+  "focus": "history-table",
+  "toasts": [
+   [
+    "Copied to clipboard.",
+    "information"
+   ]
+  ],
+  "clipboard": [
+   "b51ZqaEUVRQaat1l9KaliM9LQGnQFDgUtWy780ztH98KP9DV8HqLiz7a0szggkpAW6xZic+szMFS9AuIEHhDKw=="
+  ],
+  "history_rows": 10
+ },
+ {
+  "step": "32-tab-key-leaves-full",
+  "focus": "history-table",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "33-history-capped-at-10",
+  "focus": "history-table",
+  "toasts": [],
+  "clipboard": [],
+  "history_rows": 10
+ },
+ {
+  "step": "34-copy-osc52",
+  "focus": "history-table",
+  "toasts": [
+   [
+    "Sent to terminal clipboard (OSC 52).",
+    "information"
+   ]
+  ],
+  "clipboard": [
+   "OSC52:YellowAxe9"
+  ],
+  "history_rows": 10
+ },
+ {
+  "step": "35-history-cleared",
+  "focus": "history-table",
+  "toasts": [
+   [
+    "History cleared.",
+    "information"
+   ]
+  ],
+  "clipboard": [],
+  "history_rows": 0
+ }
+]

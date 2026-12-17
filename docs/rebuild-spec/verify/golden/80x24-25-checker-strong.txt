@@ -1,0 +1,130 @@
+ ⭘                   KEYREX — Tiny arms. Massive entropy.
+ 1 Phrase  2 Random  3 Diceware  4 Combination  5 Key  6 Codename  7 Strength
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸━━━━━━━━━━╺━━
+Analysed in memory. Never stored, logged, or added to history.
+
+••••••••••••••••                                              Show    Clear
+
+Strong · 105 bits
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸━━━━━━━━━━━━━━
+
+COMPOSITION  [lower] [UPPER] [digits] [symbols] [space] [extended]  pool 94 · ▃▃
+16 characters
+
+ Scenario              Assumes                               Expected time
+ Online attack         Web login with rate limiting          5887239378.7 tril
+────────────────────────────────────────────────────────────────────────────────
+ Recent output · memory only · Enter to copy                         Clear
+ Type      Value
+ Codename  Iceclaw
+ Key       b51ZqaEUVRQaat1l9KaliM9LQGnQFDgUtWy780ztH98KP9DV8HqLiz7a0szggkpAW6x▅▅
+ Key       775f85b45e6b06b5a9ebac130713cf15e99420124e0cb4cdce0285a422283944
+ Combo     Maple.Fluffy.84.^.Mvw
+                                                            ▉
+ g Generate  c Copy  h History size  ^l Clear history  q Quit       ▏^p palette
+
+=== styles ===
+0:0-0 on #242f38
+0:1-1 #e0e0e0 on #242f38
+0:2-6 not reverse #e0e0e0 on #242f38
+0:7-7 on #242f38
+0:8-20 not reverse #e0e0e0 on #242f38
+0:21-26 #e0e0e0 on #242f38
+0:27-56 not dim #a0a3a6 on #242f38
+0:57-69 not reverse #e0e0e0 on #242f38
+0:70-79 on #242f38
+1:0-0 on #121212
+1:1-8 #797979 on #121212
+1:9-10 on #121212
+1:11-18 #797979 on #121212
+1:19-20 on #121212
+1:21-30 #797979 on #121212
+1:31-32 on #121212
+1:33-45 #797979 on #121212
+1:46-47 on #121212
+1:48-52 #797979 on #121212
+1:53-54 on #121212
+1:55-64 #797979 on #121212
+1:65-66 on #121212
+1:67-76 #e0e0e0 on #121212
+1:77-79 on #121212
+2:0-66 #262626 on #121212
+2:67-76 #0178d4 on #121212
+2:77-79 #262626 on #121212
+3:0-61 #a0a0a0 on #121212
+3:62-77 on #121212
+3:78-79 reverse #003054 on #121212
+4:0-77 on #121212
+4:78-79 reverse #003054 on #121212
+5:0-59 #e0e0e0 on #1e1e1e
+5:60-60 on #1e1e1e
+5:61-66 bold #e0e0e0 on #1e1e1e
+5:67-67 on #1e1e1e
+5:68-68 on #121212
+5:69-75 bold #e0e0e0 on #1e1e1e
+5:76-76 on #1e1e1e
+5:77-77 on #121212
+5:78-79 reverse #003054 on #121212
+6:0-77 on #121212
+6:78-79 reverse #003054 on #121212
+7:0-16 #4ebf71 on #121212
+7:17-77 on #121212
+7:78-79 reverse #003054 on #121212
+8:0-63 #4ebf71 on #121212
+8:64-77 #1e1e1e on #121212
+8:78-79 reverse #003054 on #121212
+9:0-77 on #121212
+9:78-79 reverse #003054 on #121212
+10:0-12 bold #e0e0e0 on #121212
+10:13-47 bold #98e024 on #121212
+10:48-76 bold not dim #999999 on #121212
+10:77-77 on #121212
+10:78-79 reverse #003054 on #000000
+11:0-12 bold not dim #999999 on #121212
+11:13-77 on #121212
+11:78-79 #e0e0e0 on #000000
+12:0-77 on #121212
+12:78-79 #e0e0e0 on #000000
+13:0-77 bold #e0e0e0 on #242f38
+13:78-79 #e0e0e0 on #000000
+14:0-22 #e0e0e0 on #171717
+14:23-50 not dim #9b9b9b on #171717
+14:51-60 #e0e0e0 on #171717
+14:61-77 bold #98e024 on #171717
+14:78-79 #e0e0e0 on #000000
+15:0-79 #0178d4 on #121212
+16:0-0 on #121212
+16:1-43 bold #e0e0e0 on #121212
+16:44-63 on #121212
+16:64-67 on #1e1e1e
+16:68-74 bold #e0e0e0 on #1e1e1e
+16:75-79 on #1e1e1e
+17:0-77 bold #e0e0e0 on #242f38
+17:78-79 reverse #003054 on #1e1e1e
+18:0-77 #e0e0e0 on #153854
+18:78-79 reverse #003054 on #1e1e1e
+19:0-77 #e0e0e0 on #1e1e1e
+19:78-79 reverse #003054 on #000000
+20:0-77 #e0e0e0 on #171717
+20:78-79 #e0e0e0 on #000000
+21:0-77 #e0e0e0 on #1e1e1e
+21:78-79 #e0e0e0 on #000000
+22:0-59 reverse #003054 on #1e1e1e
+22:60-60 #003054 on #000000
+22:61-77 #e0e0e0 on #000000
+22:78-79 on #000000
+23:0-2 bold #ffa62b on #242f38
+23:3-11 #e0e0e0 on #242f38
+23:12-14 bold #ffa62b on #242f38
+23:15-19 #e0e0e0 on #242f38
+23:20-22 bold #ffa62b on #242f38
+23:23-35 #e0e0e0 on #242f38
+23:36-39 bold #ffa62b on #242f38
+23:40-53 #e0e0e0 on #242f38
+23:54-56 bold #ffa62b on #242f38
+23:57-61 #e0e0e0 on #242f38
+23:62-67 on #242f38
+23:68-68 #495259 on #242f38
+23:69-70 bold #ffa62b on #242f38
+23:71-78 #e0e0e0 on #242f38
+23:79-79 on #242f38

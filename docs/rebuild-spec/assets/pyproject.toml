@@ -1,0 +1,27 @@
+[project]
+name = "keyrex"
+version = "0.1.0"
+description = "Terminal password, passphrase and key generator. Tiny arms. Massive entropy."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=0.80",
+    "pyperclip>=1.9",
+]
+
+[project.scripts]
+keyrex = "keyrex.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/keyrex"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
