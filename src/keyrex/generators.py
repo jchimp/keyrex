@@ -324,7 +324,9 @@ def repetition_penalty(pwd: str, raw_entropy: float, pool: int) -> float:
     which u symbols appear, then arrange them". Without this, "aaaaaaaaaa" scores 47 bits.
     """
     unique = len(set(pwd))
-    if unique >= len(pwd):
+    # The pool is only an estimate for non-ASCII text (a flat 64), so `unique` can exceed it. The
+    # model then gives no tighter bound, and log2_choose() would take the log of zero.
+    if unique >= len(pwd) or unique > pool:
         return raw_entropy
     return min(raw_entropy, log2_choose(pool, unique) + len(pwd) * math.log2(unique))
 

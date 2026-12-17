@@ -77,6 +77,14 @@ def test_repetition_penalised() -> None:
     assert any("same" in w.text for w in a.warnings)
 
 
+def test_more_distinct_characters_than_pool() -> None:
+    # 70 distinct CJK characters plus a repeat; the estimated pool is only 64.
+    pwd = "".join(chr(0x4E00 + i) for i in range(70)) + chr(0x4E00)
+    a = g.analyze_password(pwd)
+    assert a is not None
+    assert a.entropy == a.raw_entropy == pytest.approx(6 * 71)
+
+
 def test_short_password_warning() -> None:
     a = g.analyze_password("Ab1!")
     assert a is not None
