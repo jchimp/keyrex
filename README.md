@@ -2,7 +2,7 @@
 
 > Tiny arms. Massive entropy.
 
-Terminal port of the [Key-Rex](../../Javascript/key-rex-jchimp) browser app: a password,
+Terminal port of the Key-Rex browser app: a password,
 passphrase, and key generator built on [Textual](https://textual.textualize.io/). Randomness
 comes from Python's `secrets` module.
 

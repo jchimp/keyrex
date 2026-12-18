@@ -465,11 +465,3 @@ class KeyrexApp(App[None]):
             self._set_history_size("normal")
         self.query_one(TabbedContent).active = tab
 
-
-def main() -> None:
-    """Entry point for the `keyrex` console script."""
-    KeyrexApp().run()
-
-
-if __name__ == "__main__":
-    main()
