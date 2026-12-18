@@ -78,11 +78,56 @@ def test_repetition_penalised() -> None:
 
 
 def test_more_distinct_characters_than_pool() -> None:
-    # 70 distinct CJK characters plus a repeat; the estimated pool is only 64.
-    pwd = "".join(chr(0x4E00 + i) for i in range(70)) + chr(0x4E00)
+    # 70 distinct CJK characters plus a repeat; the estimated pool is only 64. Spaced 97 code
+    # points apart, because adjacent code points are a sequence and are rightly marked down.
+    pwd = "".join(chr(0x4E00 + i * 97) for i in range(70)) + chr(0x4E00)
     a = g.analyze_password(pwd)
     assert a is not None
     assert a.entropy == a.raw_entropy == pytest.approx(6 * 71)
+
+
+@pytest.mark.parametrize("pwd, kind", [
+    ("Summer2024!", "common password"),
+    ("jeremy1985", "name"),
+    ("correcthorsebatterystaple", "common word"),
+    ("cft6vgy7bhu8", "keyboard walk"),
+])
+def test_human_patterns_penalised(pwd: str, kind: str) -> None:
+    a = g.analyze_password(pwd)
+    assert a is not None
+    assert kind in a.patterns
+    assert a.entropy < 60 and a.entropy < a.raw_entropy
+    assert any("guessable parts" in w.text for w in a.warnings)
+
+
+def test_pattern_warning_does_not_show_the_password() -> None:
+    a = g.analyze_password("jeremy1985")
+    assert a is not None
+    assert not any("jeremy" in w.text.lower() for w in a.warnings)
+
+
+@pytest.mark.parametrize("pwd", [
+    "kT9#mQ2xVb7!",
+    "u4Zr8pLw2NqY6sHd3JfG",
+    # Hex key with the digit run "110197", which zxcvbn reads as a date.
+    "f3a9c0e7b24d58a6e0c1359bd47f02ce4b110197a8d3f6e2c5b9a07d4e1f8c63",
+])
+def test_random_password_keeps_charset_entropy(pwd: str) -> None:
+    # Fixed samples, not fresh draws: a random string can hold a real word by accident.
+    # zxcvbn alone rates unmatched text at 10 guesses per character; the checker must agree
+    # with the generators instead.
+    a = g.analyze_password(pwd)
+    assert a is not None
+    assert a.patterns == []
+    # Not raw_entropy: the repetition limit lowers hex a little, with or without zxcvbn.
+    pool_bits = math.log2(a.composition["pool"])
+    assert g.pattern_entropy(pwd, pool_bits)[0] == pytest.approx(a.raw_entropy)
+
+
+def test_long_password_is_analysed() -> None:
+    a = g.analyze_password("password" * 20)
+    assert a is not None
+    assert a.dictionary_hit == "password"
 
 
 def test_short_password_warning() -> None:

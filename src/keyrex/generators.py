@@ -331,6 +331,81 @@ def repetition_penalty(pwd: str, raw_entropy: float, pool: int) -> float:
     return min(raw_entropy, log2_choose(pool, unique) + len(pwd) * math.log2(unique))
 
 
+# zxcvbn refuses longer input, and its run time grows fast with length.
+ZXCVBN_MAX_LENGTH = 72
+
+# A zxcvbn match shorter than this is treated as random characters. Random strings contain
+# two- and three-character dictionary hits by accident ("at", "he"), and counting those as
+# patterns would mark generated passwords down.
+MIN_PATTERN_LENGTH = 4
+
+# Patterns count only if together they cover at least this share of the password. Long random
+# strings hold short dates and repeats by accident: three in four 256-bit hex keys contain a
+# digit run that zxcvbn reads as a date. Below this share the unmatched rest carries the
+# strength anyway.
+MIN_PATTERN_COVERAGE = 1 / 3
+
+_DICTIONARY_KINDS = {
+    "passwords": "common password",
+    "male_names": "name",
+    "female_names": "name",
+    "surnames": "name",
+}
+_PATTERN_KINDS = {
+    "spatial": "keyboard walk",
+    "repeat": "repeated block",
+    "sequence": "sequence",
+    "regex": "year",
+    "date": "date",
+}
+
+
+def pattern_entropy(pwd: str, pool_bits: float) -> tuple[float, list[str]]:
+    """Estimate entropy from the guessable patterns zxcvbn finds.
+
+    zxcvbn splits the password into words, names, dates, keyboard walks and unmatched runs. A
+    pattern counts for the guesses zxcvbn gives it. An unmatched run counts as random
+    characters from the detected pool, not zxcvbn's flat 10 per character, so a generated
+    password scores the same here as in the generator that made it.
+
+    Args:
+        pwd: The password to analyse.
+        pool_bits: Bits per character of the detected character pool.
+
+    Returns:
+        (entropy, kinds of pattern found, in order, without repeats). Never the matched text:
+        the checker input may be hidden on screen.
+    """
+    # Imported here so generator-only runs don't load zxcvbn's word lists.
+    from zxcvbn import zxcvbn
+
+    head, tail = pwd[:ZXCVBN_MAX_LENGTH], pwd[ZXCVBN_MAX_LENGTH:]
+    sequence = zxcvbn(head)["sequence"]
+
+    def is_pattern(m: dict) -> bool:
+        return m["pattern"] != "bruteforce" and len(m["token"]) >= MIN_PATTERN_LENGTH
+
+    covered = sum(len(m["token"]) for m in sequence if is_pattern(m))
+    if covered < len(pwd) * MIN_PATTERN_COVERAGE:
+        return pool_bits * len(pwd), []
+
+    entropy = pool_bits * len(tail)
+    kinds: list[str] = []
+    for m in sequence:
+        token = m["token"]
+        if not is_pattern(m):
+            entropy += pool_bits * len(token)
+            continue
+        entropy += min(pool_bits * len(token), float(m["guesses_log10"]) * math.log2(10))
+        if m["pattern"] == "dictionary":
+            kind = _DICTIONARY_KINDS.get(m.get("dictionary_name", ""), "common word")
+        else:
+            kind = _PATTERN_KINDS.get(m["pattern"], m["pattern"])
+        if kind not in kinds:
+            kinds.append(kind)
+    return entropy, kinds
+
+
 def format_crack_time(seconds: float) -> tuple[str, int]:
     """Render a duration as human text plus a tier 0 (instant) to 5 (effectively never)."""
     if not math.isfinite(seconds) or seconds > 1e30:
@@ -382,6 +457,7 @@ class Analysis:
     entropy: float
     raw_entropy: float
     dictionary_hit: str | None
+    patterns: list[str]
     crack_times: list[CrackTime]
     warnings: list[Observation]
     composition: dict[str, int | bool] = field(default_factory=dict)
@@ -429,7 +505,10 @@ def analyze_password(pwd: str) -> Analysis | None:
     # Charset entropy is an upper bound. Take the weakest model that applies; an attacker only
     # needs the cheapest route.
     dict_entropy, hit = dictionary_penalty(pwd, raw_entropy, pool_bits)
-    entropy = max(0.0, min(dict_entropy, repetition_penalty(pwd, raw_entropy, pool)))
+    pattern_bits, patterns = pattern_entropy(pwd, pool_bits)
+    entropy = max(0.0, min(
+        dict_entropy, repetition_penalty(pwd, raw_entropy, pool), pattern_bits
+    ))
 
     # Expected time = half the search space. Cap the exponent so 2**x doesn't overflow a float.
     exp = max(0.0, entropy - 1)
@@ -461,6 +540,14 @@ def analyze_password(pwd: str) -> Analysis | None:
             f'Contains "{hit}", which sits in every cracking wordlist — a dictionary attack '
             "finds this immediately, whatever the times above say",
         ))
+    elif patterns:
+        # A long passphrase is also "built from words". Report it, but not as a fault.
+        level = "bad" if entropy < 60 else "warn" if entropy < 80 else "info"
+        warnings.append(Observation(
+            level,
+            f"Built from guessable parts ({', '.join(patterns)}) — crackers try these "
+            "before random characters",
+        ))
     if _SEQUENTIAL_RE.search(pwd):
         warnings.append(Observation("warn", "Contains a run of sequential characters (abc, 123…)"))
     if length > 3 and pwd == pwd[::-1]:
@@ -477,4 +564,4 @@ def analyze_password(pwd: str) -> Analysis | None:
         "lower": has_lower, "upper": has_upper, "digit": has_digit, "symbol": has_symbol,
         "space": has_space, "extended": has_extended, "pool": pool, "length": length,
     }
-    return Analysis(entropy, raw_entropy, hit, crack_times, warnings, composition)
+    return Analysis(entropy, raw_entropy, hit, patterns, crack_times, warnings, composition)
