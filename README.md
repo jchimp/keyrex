@@ -14,7 +14,7 @@ comes from Python's `secrets` module.
 | **Combination** | Modular builder: nouns, verbs, adjectives, numbers, symbols, letters |
 | **Key** | 128/192/256/512-bit key material in hex or Base64 |
 | **Codename** | Rule-checked code names: single, compound, two-word, operation (4 of each) |
-| **Strength** | Entropy, composition, crack-time estimates across 5 attack scenarios |
+| **Strength** | Entropy, guessable patterns, crack-time estimates across 5 attack scenarios |
 
 ## Install
 
@@ -78,6 +78,20 @@ Code names are labels, not secrets, so they get no strength score. Words and rul
 
 To add words, edit the TOML. The loader rejects duplicates, unknown tags and words that are
 not lowercase a-z.
+
+## Strength estimate
+
+The Strength tab takes the lowest of three estimates, because an attacker uses the cheapest
+route:
+
+- Character set size times length. This is right only for random characters.
+- A limit for passwords made from few distinct characters ("aaaaaaaaaa").
+- A pattern estimate from [zxcvbn](https://github.com/dwolfhub/zxcvbn-python), which finds
+  common passwords, words, names, dates, keyboard walks and repeats. `Summer2024!` is 72 bits
+  by character set and about 40 by pattern.
+
+It is an estimate. A password that appears in a breach list can be weaker than any figure
+shown. Nothing is sent anywhere; zxcvbn runs locally with bundled word lists.
 
 ## Clipboard
 
