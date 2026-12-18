@@ -1,3 +1,6 @@
 """Keyrex: terminal password, passphrase and key generator."""
 
-__version__ = "0.1.0"
+from importlib.metadata import version
+
+# Read from the installed package so pyproject.toml is the only place the number lives.
+__version__ = version("keyrex")

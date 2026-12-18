@@ -12,6 +12,7 @@ import sys
 from rich.console import Console
 from rich.text import Text
 
+from keyrex import __version__
 from keyrex import codenames as cn
 from keyrex import generators as g
 
@@ -58,6 +59,10 @@ def build_parser() -> argparse.ArgumentParser:
         description="Password, passphrase and key generator. Run with no arguments for the TUI.",
         epilog="The settings summary is written to stderr; only the value goes to stdout.",
     )
+    parser.add_argument("--version", action="version", version=f"keyrex {__version__}")
+    parser.add_argument("--copy", action="store_true",
+                        help="copy the value to the clipboard and do not print it")
+    parser.add_argument("--quiet", action="store_true", help="do not print the settings summary")
     modes = parser.add_mutually_exclusive_group()
     for mode in MODES:
         help_text = ("generate code names (labels, not secrets)" if mode == "codename"
@@ -200,76 +205,107 @@ def run(argv: list[str]) -> int:
     ns = parser.parse_args(argv)
     opts = resolve_options(parser, ns)
     if ns.mode == "codename":
-        print_codenames(opts)
-        return 0
-    res, settings = generate(ns.mode, opts)
-    print_result(ns.mode, settings, res)
-    return 0
+        summary, lines = codename_output(opts)
+    else:
+        res, settings = generate(ns.mode, opts)
+        summary, lines = result_summary(ns.mode, settings, res), [res.value]
+    return emit(summary, lines, copy=ns.copy, quiet=ns.quiet)
 
 
-def print_result(mode: str, settings: list[str], res: g.GenResult) -> None:
-    """Print the summary to stderr and the value to stdout.
-
-    Rich drops color when a stream is not a terminal or NO_COLOR is set. The value gets indent
-    and style only on a terminal, so a piped value is exactly the secret plus a newline.
+def result_summary(mode: str, settings: list[str], res: g.GenResult) -> Text:
+    """Build the summary line for a generated secret.
 
     Args:
         mode: The mode that ran.
         settings: Resolved settings from generate().
         res: The generated value.
+
+    Returns:
+        The styled summary, such as "key | 256-bit | hex | 256 bits (Very strong)".
     """
     label, cls = g.strength_info(res.entropy)
-    err = Console(stderr=True, highlight=False, soft_wrap=True)
-    out = Console(highlight=False, soft_wrap=True)
-
     summary = Text("  ")
     summary.append(mode, style="bold cyan")
     for s in [*settings, f"{round(res.entropy)} bits ({label})"]:
         summary.append(" | ", style="dim")
         summary.append(s, style=STRENGTH_STYLES[cls] if s.endswith(f"({label})") else "")
-    err.print()
-    err.print(summary)
-
-    if out.is_terminal:
-        err.print()
-        # Text, not markup: symbols like "[" would otherwise be parsed as Rich markup.
-        out.print(Text(f"  {res.value}", style="bold"))
-        out.file.flush()
-        err.print()
-    else:
-        print(res.value)
+    return summary
 
 
-def print_codenames(opts: dict[str, object]) -> None:
-    """Print a code name summary to stderr and the names to stdout, one per line.
+def codename_output(opts: dict[str, object]) -> tuple[Text, list[str]]:
+    """Generate code names and their summary line.
 
     No strength figure: code names are labels, not secrets.
 
     Args:
         opts: Resolved codename options from resolve_options().
+
+    Returns:
+        The styled summary and the names.
     """
     kind, case = str(opts["type"]), str(opts["case"])
     count = int(opts["count"])  # type: ignore[call-overload]
     names = [cn.format_name(n, kind, case) for n in cn.generate(kind, count)]
 
-    err = Console(stderr=True, highlight=False, soft_wrap=True)
-    out = Console(highlight=False, soft_wrap=True)
     summary = Text("  ")
     summary.append("codename", style="bold cyan")
     for s in (kind, case, f"{count} name{'s' if count != 1 else ''}"):
         summary.append(" | ", style="dim")
         summary.append(s)
-    err.print()
-    err.print(summary)
+    return summary, names
 
-    if out.is_terminal:
+
+def emit(summary: Text, lines: list[str], *, copy: bool, quiet: bool) -> int:
+    """Write the summary to stderr and the value to stdout or the clipboard.
+
+    Rich drops color when a stream is not a terminal or NO_COLOR is set. A piped value is
+    exactly the value plus a newline. On a terminal the value is bold but not indented, so a
+    line select in the terminal does not pick up leading spaces with a secret.
+
+    Args:
+        summary: Summary line; not written if `quiet`.
+        lines: The value, one entry per output line.
+        copy: Put the value on the clipboard and do not print it.
+        quiet: Do not write the summary.
+
+    Returns:
+        Process exit status: 1 if `copy` was asked and no clipboard is available.
+    """
+    err = Console(stderr=True, highlight=False, soft_wrap=True)
+    out = Console(highlight=False, soft_wrap=True)
+
+    if copy:
+        # Imported here so runs without --copy don't pay for it.
+        import pyperclip
+
+        try:
+            pyperclip.copy("\n".join(lines))
+        except pyperclip.PyperclipException:
+            # The value is not printed as a fallback: the user asked to keep it off the screen.
+            err.print(Text("keyrex: error: no clipboard available; run again without --copy"))
+            return 1
+        summary.append(" | ", style="dim")
+        summary.append("copied to clipboard", style="bold")
+
+    pad = out.is_terminal and not quiet
+    if not quiet:
         err.print()
-        for name in names:
-            out.print(Text(f"  {name}", style="bold"))
+        err.print(summary)
+    if copy:
+        if pad:
+            err.print()
+    elif out.is_terminal:
+        if pad:
+            err.print()
+        for line in lines:
+            # Text, not markup: symbols like "[" would otherwise be parsed as Rich markup.
+            out.print(Text(line, style="bold"))
         out.file.flush()
-        err.print()
+        if pad:
+            err.print()
     else:
-        print("\n".join(names))
+        print("\n".join(lines))
+    return 0
 
 
 def main() -> None:

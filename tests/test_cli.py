@@ -1,7 +1,9 @@
 import base64
 import re
 
+import pyperclip
 import pytest
+from rich.console import Console
 
 from keyrex import cli
 from keyrex import generators as g
@@ -101,3 +103,69 @@ def test_invalid_args_exit_2(capsys: pytest.CaptureFixture[str], args: list[str]
         cli.run(args)
     assert exc.value.code == 2
     assert capsys.readouterr().out == ""
+
+
+def test_quiet_prints_only_the_value(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.run(["--key", "--quiet"]) == 0
+    out, err = capsys.readouterr()
+    assert re.fullmatch(r"[0-9a-f]{64}\n", out)
+    assert err == ""
+
+
+def test_copy_keeps_the_value_off_stdout(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    copied: list[str] = []
+    monkeypatch.setattr(pyperclip, "copy", copied.append)
+    out, err = _run(capsys, "--key", "--copy")
+    assert out == ""
+    assert re.fullmatch(r"[0-9a-f]{64}", copied[0])
+    assert copied[0] not in err
+    assert err.endswith("| copied to clipboard")
+
+
+def test_copy_joins_codenames_with_newlines(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    copied: list[str] = []
+    monkeypatch.setattr(pyperclip, "copy", copied.append)
+    out, err = _run(capsys, "--codename", "--count", "3", "--copy", "--quiet")
+    assert out == "" and err == ""
+    assert len(copied[0].split("\n")) == 3
+
+
+def test_copy_without_clipboard_exits_1_and_prints_no_value(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def no_clipboard(text: str) -> None:
+        raise pyperclip.PyperclipException("no clipboard")
+
+    monkeypatch.setattr(pyperclip, "copy", no_clipboard)
+    assert cli.run(["--key", "--copy"]) == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "no clipboard available" in err
+
+
+def test_terminal_value_is_not_indented(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A line select in the terminal must not pick up leading spaces with the secret.
+    monkeypatch.setattr(Console, "is_terminal", property(lambda self: True))
+    assert cli.run(["--key"]) == 0
+    out = re.sub(r"\x1b\[[0-9;]*m", "", capsys.readouterr().out)
+    assert re.fullmatch(r"[0-9a-f]{64}\n", out)
+
+
+def test_version(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exc:
+        cli.run(["--version"])
+    assert exc.value.code == 0
+    assert re.fullmatch(r"keyrex \d+\.\d+\.\d+\n", capsys.readouterr().out)
+
+
+@pytest.mark.parametrize("args", [["--quiet"], ["--copy"]])
+def test_output_flags_need_a_mode(capsys: pytest.CaptureFixture[str], args: list[str]) -> None:
+    with pytest.raises(SystemExit) as exc:
+        cli.run(args)
+    assert exc.value.code == 2
