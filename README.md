@@ -50,6 +50,15 @@ The settings summary goes to stderr and the value to stdout, so `keyrex --key | 
 
 An option that does not fit the mode, such as `keyrex --key --length 30`, is an error (exit 2).
 
+These options work with every mode:
+
+| Option | Effect |
+|--------|--------|
+| `--copy` | Put the value on the clipboard and do not print it, so it stays out of the terminal scrollback. Exit 1 if no clipboard is available. |
+| `--quiet` | Do not print the settings summary. |
+
+`keyrex --version` prints the version.
+
 ## Keys
 
 | Key | Action |
