@@ -158,7 +158,10 @@ def true_random(
         length: Number of characters.
 
     Returns:
-        The string and its entropy. Falls back to lowercase if no class is selected.
+        The string and its entropy.
+
+    Raises:
+        ValueError: If no character class is selected.
     """
     charset = ""
     if use_upper:
@@ -170,7 +173,8 @@ def true_random(
     if use_symbols:
         charset += SYMBOLS
     if not charset:
-        charset = LOWER
+        # No silent fallback: the caller would get a password that ignores its settings.
+        raise ValueError("select at least one character class")
 
     value = "".join(secrets.choice(charset) for _ in range(length))
     return GenResult(value, math.log2(len(charset)) * length)
@@ -195,12 +199,15 @@ def combination(parts: list[str], separator: str, capitalize: bool) -> GenResult
     """Build a secret from an ordered list of part types.
 
     Args:
-        parts: Part names from COMBO_PARTS. Unknown names produce an empty segment.
+        parts: Part names from COMBO_PARTS.
         separator: String placed between segments.
         capitalize: Capitalize word and letter segments.
 
     Returns:
         The joined value and the summed entropy of its parts.
+
+    Raises:
+        ValueError: If a part name is not in COMBO_PARTS.
     """
     entropy = 0.0
     segments: list[str] = []
@@ -223,7 +230,7 @@ def combination(parts: list[str], separator: str, capitalize: bool) -> GenResult
             letters = "".join(secrets.choice(LOWER) for _ in range(n))
             segments.append(_cap(letters) if capitalize else letters)
         else:
-            segments.append("")
+            raise ValueError(f"unknown part {part!r}; expected one of {', '.join(COMBO_PARTS)}")
     return GenResult(separator.join(segments), entropy)
 
 
