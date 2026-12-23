@@ -37,7 +37,7 @@ BAR_TOTAL = 128
 # Cycled by the `h` binding; each maps to a `history-<size>` class on the Screen (see app.tcss).
 HISTORY_SIZES = ("normal", "tall", "full")
 
-TAB_IDS = ("phrase", "random", "diceware", "combo", "key", "codename", "checker")
+TAB_IDS = ("random", "phrase", "diceware", "combo", "key", "codename", "checker")
 TAB_LABELS = {
     "phrase": "Phrase", "random": "Random", "diceware": "Diceware",
     "combo": "Combo", "key": "Key", "codename": "Codename",
@@ -96,17 +96,8 @@ class KeyrexApp(App[None]):
 
     def compose(self) -> ComposeResult:
         yield Header()
-        with TabbedContent(initial="phrase", id="tabs"):
-            with TabPane("1 Phrase", id="phrase"), VerticalScroll():
-                yield Static("Memorable adjective + noun. Short enough to type from memory.",
-                             classes="note")
-                with Horizontal(classes="opt-row"):
-                    yield Checkbox("Capitalize", True, id="phrase-cap")
-                    yield Checkbox("Append number", True, id="phrase-num")
-                    yield Checkbox("Append symbol", False, id="phrase-sym")
-                yield from result_block("phrase")
-
-            with TabPane("2 Random", id="random"), VerticalScroll():
+        with TabbedContent(initial="random", id="tabs"):
+            with TabPane("1 Random", id="random"), VerticalScroll():
                 yield Static("Uniform draws from the selected character set.", classes="note")
                 with Horizontal(classes="opt-row"):
                     yield Checkbox("Uppercase A-Z", True, id="random-upper")
@@ -118,6 +109,16 @@ class KeyrexApp(App[None]):
                     yield Input("20", type="integer", id="random-length",
                                 validators=[Number(minimum=8, maximum=64)])
                 yield from result_block("random")
+
+            with TabPane("2 Phrase", id="phrase"), VerticalScroll():
+                yield Static("Memorable adjective + noun, for low-value accounts only. At most "
+                             "26 bits: quick to break if the site's password database leaks.",
+                             classes="note")
+                with Horizontal(classes="opt-row"):
+                    yield Checkbox("Capitalize", True, id="phrase-cap")
+                    yield Checkbox("Append number", True, id="phrase-num")
+                    yield Checkbox("Append symbol", False, id="phrase-sym")
+                yield from result_block("phrase")
 
             with TabPane("3 Diceware", id="diceware"), VerticalScroll():
                 yield Static("EFF Large Wordlist · 7776 words · 12.9 bits/word.",
@@ -233,6 +234,10 @@ class KeyrexApp(App[None]):
             validation = length_input.validate(length_input.value)
             if validation is not None and not validation.is_valid:
                 self.notify("Length must be a whole number from 8 to 64.", severity="error")
+                return
+            if not any(self._checked(f"random-{c}")
+                       for c in ("upper", "lower", "digits", "symbols")):
+                self.notify("Select at least one character set.", severity="error")
                 return
             res = g.true_random(
                 self._checked("random-upper"), self._checked("random-lower"),

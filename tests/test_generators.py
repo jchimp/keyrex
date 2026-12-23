@@ -28,9 +28,14 @@ def test_true_random_length_and_charset(length: int) -> None:
     assert res.entropy == pytest.approx(math.log2(10) * length)
 
 
-def test_true_random_falls_back_to_lower() -> None:
-    res = g.true_random(False, False, False, False, 16)
-    assert re.fullmatch(r"[a-z]{16}", res.value)
+def test_true_random_rejects_empty_charset() -> None:
+    with pytest.raises(ValueError, match="at least one character class"):
+        g.true_random(False, False, False, False, 16)
+
+
+def test_combination_rejects_unknown_part() -> None:
+    with pytest.raises(ValueError, match="unknown part 'bogus'"):
+        g.combination(["noun", "bogus"], "-", capitalize=False)
 
 
 def test_diceware() -> None:

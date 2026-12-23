@@ -8,8 +8,8 @@ comes from Python's `secrets` module.
 
 | Tab | What it generates |
 |-----|-------------------|
-| **Phrase** | Adjective+noun combos, with optional number/symbol/caps |
 | **Random** | Random characters; configurable charset, length 8–64 |
+| **Phrase** | Adjective+noun combos, with optional number/symbol/caps. At most 26 bits; for low-value accounts only |
 | **Diceware** | EFF Large Wordlist passphrases, 4–8 words (12.925 bits/word) |
 | **Combination** | Modular builder: nouns, verbs, adjectives, numbers, symbols, letters |
 | **Key** | 128/192/256/512-bit key material in hex or Base64 |
